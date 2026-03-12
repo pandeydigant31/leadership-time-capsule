@@ -57,17 +57,52 @@ venn_svg = (
     f'<radialGradient id="glowR" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="{RC}" stop-opacity="0.22"/><stop offset="100%" stop-color="{RC}" stop-opacity="0.04"/></radialGradient>'
     '<clipPath id="clipLeft"><circle cx="220" cy="200" r="155"/></clipPath>'
     '</defs>'
-    f'<a href="/Personal"><circle cx="220" cy="200" r="155" fill="url(#glowP)" stroke="{PC}" stroke-opacity="0.25" stroke-width="1" style="cursor:pointer;"/>'
-    f'<text x="155" y="205" font-family="Cormorant Garamond,serif" font-size="20" fill="{PC}" text-anchor="middle" opacity="0.85" style="pointer-events:none;">{PL}</text></a>'
-    f'<a href="/Professional"><circle cx="380" cy="200" r="155" fill="url(#glowR)" stroke="{RC}" stroke-opacity="0.25" stroke-width="1" style="cursor:pointer;"/>'
-    f'<text x="445" y="205" font-family="Cormorant Garamond,serif" font-size="20" fill="{RC}" text-anchor="middle" opacity="0.85" style="pointer-events:none;">{RL}</text></a>'
-    f'<a href="/Balance"><circle cx="380" cy="200" r="155" clip-path="url(#clipLeft)" fill="{BC}" opacity="0.10" style="cursor:pointer;"/>'
-    f'<text x="300" y="205" font-family="Cormorant Garamond,serif" font-size="{bl_font}" fill="{BC}" text-anchor="middle" opacity="0.9" style="pointer-events:none;">{BL}</text></a>'
+    f'<circle cx="220" cy="200" r="155" fill="url(#glowP)" stroke="{PC}" stroke-opacity="0.25" stroke-width="1"/>'
+    f'<text x="155" y="205" font-family="Cormorant Garamond,serif" font-size="20" fill="{PC}" text-anchor="middle" opacity="0.85">{PL}</text>'
+    f'<circle cx="380" cy="200" r="155" fill="url(#glowR)" stroke="{RC}" stroke-opacity="0.25" stroke-width="1"/>'
+    f'<text x="445" y="205" font-family="Cormorant Garamond,serif" font-size="20" fill="{RC}" text-anchor="middle" opacity="0.85">{RL}</text>'
+    f'<circle cx="380" cy="200" r="155" clip-path="url(#clipLeft)" fill="{BC}" opacity="0.10"/>'
+    f'<text x="300" y="205" font-family="Cormorant Garamond,serif" font-size="{bl_font}" fill="{BC}" text-anchor="middle" opacity="0.9">{BL}</text>'
     '</svg>'
     '</div>'
 )
 
 st.markdown(venn_svg, unsafe_allow_html=True)
+
+# ── Navigation buttons (same-tab) ────────────────────────────
+st.markdown(
+    '<style>'
+    '[data-testid="stHorizontalBlock"] [data-testid="stButton"] button{'
+    'background:transparent !important;'
+    'border:1px solid rgba(255,255,255,0.08) !important;'
+    'border-radius:2px !important;'
+    'font-family:"Cormorant Garamond",serif !important;'
+    'font-size:20px !important;'
+    'font-weight:400 !important;'
+    'letter-spacing:3px !important;'
+    'text-transform:none !important;'
+    'padding:14px 0 !important;'
+    'transition:all 0.3s ease !important;}'
+    '[data-testid="stHorizontalBlock"] [data-testid="stButton"] button:hover{'
+    'background:rgba(255,255,255,0.04) !important;'
+    'border-color:rgba(255,255,255,0.2) !important;}'
+    f'[data-testid="stHorizontalBlock"] > div:nth-child(2) button{{color:{PC} !important;}}'
+    f'[data-testid="stHorizontalBlock"] > div:nth-child(3) button{{color:{BC} !important;}}'
+    f'[data-testid="stHorizontalBlock"] > div:nth-child(4) button{{color:{RC} !important;}}'
+    '</style>',
+    unsafe_allow_html=True,
+)
+
+_, left, mid, right, _ = st.columns([1.5, 1, 1, 1, 1.5])
+with left:
+    if st.button(PL, key="go_personal", use_container_width=True):
+        st.switch_page("pages/1_Personal.py")
+with mid:
+    if st.button(BL, key="go_balance", use_container_width=True):
+        st.switch_page("pages/3_Balance.py")
+with right:
+    if st.button(RL, key="go_professional", use_container_width=True):
+        st.switch_page("pages/2_Professional.py")
 
 # ── Epigraph ─────────────────────────────────────────────────
 st.markdown(
